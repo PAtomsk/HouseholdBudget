@@ -1,0 +1,47 @@
+﻿<Window x:Class="HouseholdBudget.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Household Budget" Height="550" Width="1100"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="From:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <DatePicker x:Name="FromPicker" Width="120" SelectedDateChanged="Filter_Changed"/>
+            <TextBlock Text="To:" VerticalAlignment="Center" Margin="15,0,5,0"/>
+            <DatePicker x:Name="ToPicker" Width="120" SelectedDateChanged="Filter_Changed"/>
+
+            <Button Content="Add entry" Margin="30,0,0,0" Padding="12,3" ToolTip="Ctrl+N or Insert" Click="AddEntry_Click"/>
+            <Button Content="Edit" Margin="8,0,0,0" Padding="12,3" ToolTip="Enter or F2" Click="EditEntry_Click"/>
+            <Button Content="Delete" Margin="8,0,0,0" Padding="12,3" ToolTip="Delete key" Click="DeleteEntry_Click"/>
+
+            <Button Content="Enter balance" Margin="30,0,0,0" Padding="12,3" ToolTip="Ctrl+B" Click="EnterBalance_Click"/>
+            <Button Content="Categories" Margin="8,0,0,0" Padding="12,3" ToolTip="Ctrl+K" Click="Categories_Click"/>
+            <Button Content="Recurring" Margin="8,0,0,0" Padding="12,3" ToolTip="Ctrl+R" Click="Recurring_Click"/>
+            <Button Content="Switch profile" Margin="30,0,0,0" Padding="12,3" ToolTip="Ctrl+P" Click="SwitchProfile_Click"/>
+            <Button Content="Shortcuts (F1)" Margin="8,0,0,0" Padding="12,3" Click="Shortcuts_Click"/>
+        </WrapPanel>
+
+        <DataGrid x:Name="EntriesGrid" Grid.Row="1" AutoGenerateColumns="False"
+                  IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat=yyyy-MM-dd}" Width="100"/>
+                <DataGridTextColumn Header="Amount (zł)" Binding="{Binding Amount, StringFormat=N2}" Width="110"/>
+                <DataGridTextColumn Header="Type" Binding="{Binding Kind}" Width="80"/>
+                <DataGridTextColumn Header="Category" Binding="{Binding CategoryName}" Width="170"/>
+                <DataGridTextColumn Header="Note" Binding="{Binding Note}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DockPanel Grid.Row="2" Margin="0,10,0,0">
+            <TextBlock DockPanel.Dock="Right" Foreground="Gray"
+                       Text="Ctrl+N add  |  Enter edit  |  Del delete  |  F1 all shortcuts"/>
+            <TextBlock x:Name="LastUpdatedText"/>
+        </DockPanel>
+    </Grid>
+</Window>

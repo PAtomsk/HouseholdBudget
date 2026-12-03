@@ -1,0 +1,18 @@
+﻿<Window x:Class="HouseholdBudget.Views.BalanceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Enter account balance" Width="320" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <StackPanel Margin="15">
+        <TextBlock Text="Date of the balance"/>
+        <DatePicker x:Name="DatePick" Margin="0,2,0,10"/>
+
+        <TextBlock Text="Account balance (zł)"/>
+        <TextBox x:Name="BalanceBox" Margin="0,2,0,15"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Save" Width="80" IsDefault="True" Click="Save_Click" Margin="0,0,10,0"/>
+            <Button Content="Cancel" Width="80" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

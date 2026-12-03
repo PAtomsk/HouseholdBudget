@@ -1,0 +1,81 @@
+﻿<Window x:Class="HouseholdBudget.Views.RuleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Recurring payment" Width="420" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <StackPanel Margin="15">
+        <TextBlock x:Name="VersionInfo" Foreground="Gray" TextWrapping="Wrap"
+                   Margin="0,0,0,10" Visibility="Collapsed"/>
+
+        <TextBlock Text="Name"/>
+        <TextBox x:Name="NameBox" Margin="0,2,0,10"/>
+
+        <TextBlock Text="Amount (zł)"/>
+        <TextBox x:Name="AmountBox" Margin="0,2,0,10"/>
+
+        <TextBlock Text="Category"/>
+        <ComboBox x:Name="CategoryBox" Margin="0,2,0,10">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock>
+                        <Run Text="{Binding Name, Mode=OneWay}"/>
+                        <Run Text=" ("/><Run Text="{Binding Kind, Mode=OneWay}"/><Run Text=")"/>
+                    </TextBlock>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Text="Schedule"/>
+        <ComboBox x:Name="TypeBox" Margin="0,2,0,10" SelectionChanged="Type_Changed">
+            <ComboBoxItem Content="Every N months, on a day of the month" Tag="Monthly"/>
+            <ComboBoxItem Content="Every N days" Tag="Days"/>
+        </ComboBox>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Repeat every " VerticalAlignment="Center"/>
+            <TextBox x:Name="EveryBox" Width="50"/>
+            <TextBlock x:Name="UnitText" Text=" months" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel x:Name="DayPanel" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Day of the month " VerticalAlignment="Center"/>
+            <TextBox x:Name="DayBox" Width="50"/>
+        </StackPanel>
+
+        <TextBlock x:Name="AnchorLabel" Text="First payment date"/>
+        <DatePicker x:Name="AnchorPick" Margin="0,2,0,2"/>
+        <TextBlock x:Name="AnchorHint" Foreground="Gray" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+        <CheckBox x:Name="EndsCheck" Content="Payment ends on (optional)" Margin="0,0,0,2"/>
+        <DatePicker x:Name="EndsPick" Margin="0,0,0,10"
+                    IsEnabled="{Binding IsChecked, ElementName=EndsCheck}"/>
+
+        <Border x:Name="EditPanel" BorderBrush="Gray" BorderThickness="0,1,0,0"
+                Padding="0,10,0,0" Margin="0,0,0,10">
+            <StackPanel>
+                <RadioButton x:Name="ChangeFromRadio" IsChecked="True">
+                    <TextBlock TextWrapping="Wrap"
+                               Text="Change from a date (earlier payments keep their old values, later versions are replaced)"/>
+                </RadioButton>
+                <StackPanel Orientation="Horizontal" Margin="20,4,0,8">
+                    <TextBlock Text="Effective from " VerticalAlignment="Center"/>
+                    <DatePicker x:Name="EffectivePick"
+                                IsEnabled="{Binding IsChecked, ElementName=ChangeFromRadio}"/>
+                </StackPanel>
+                <RadioButton x:Name="FixRadio">
+                    <TextBlock TextWrapping="Wrap" Text="Fix a mistake in this version"/>
+                </RadioButton>
+                <StackPanel Orientation="Horizontal" Margin="20,4,0,0">
+                    <TextBlock Text="This version starts on " VerticalAlignment="Center"/>
+                    <DatePicker x:Name="StartPick"
+                                IsEnabled="{Binding IsChecked, ElementName=FixRadio}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Save" Width="80" IsDefault="True" Click="Save_Click" Margin="0,0,10,0"/>
+            <Button Content="Cancel" Width="80" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
